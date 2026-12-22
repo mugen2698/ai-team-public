@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Remove Google Sidebar
 // @namespace    https://github.com/mugen2698/ai-team-public
-// @version      1.0.1
+// @version      1.0.2
 // @description  Hide Google AI Mode left sidebar on homepage and search results
 // @author       chen
 // @include      /^https://www\.google\.[^/]+/.*/
 // @run-at       document-start
-// @grant        none
+// @grant        GM_addStyle
 // @downloadURL  https://raw.githubusercontent.com/mugen2698/ai-team-public/main/remove-google-sidebar.user.js
 // @updateURL    https://raw.githubusercontent.com/mugen2698/ai-team-public/main/remove-google-sidebar.user.js
 // ==/UserScript==
@@ -22,7 +22,5 @@
     .plsC5e[jsname="dtlGSb"] { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
     #gsr.K9MSg { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
   `;
-  const style = document.createElement('style');
-  style.textContent = css;
-  (document.head || document.documentElement).appendChild(style);
+  GM_addStyle(css);
 })();
