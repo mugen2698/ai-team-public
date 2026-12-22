@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Remove Google Sidebar
 // @namespace    https://github.com/mugen2698/ai-team-public
-// @version      1.0.0
+// @version      1.0.1
 // @description  Hide Google AI Mode left sidebar on homepage and search results
 // @author       chen
-// @match        https://www.google.*/*
+// @include      /^https://www\.google\.[^/]+/.*/
 // @run-at       document-start
 // @grant        none
 // @downloadURL  https://raw.githubusercontent.com/mugen2698/ai-team-public/main/remove-google-sidebar.user.js
