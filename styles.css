@@ -1,0 +1,38 @@
+:root{--bg:#0b0e14;--card:#141a26;--card2:#1b2334;--text:#e8ecf4;--muted:#94a3b8;--border:#263145;--green:#34d399;--blue:#60a5fa;--pink:#f472b6;--orange:#fb923c;--purple:#a78bfa;--yellow:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.hero{max-width:1152px;margin:0 auto;padding:56px 24px 24px}
+.kicker{color:var(--green);font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.15;margin:.2em 0}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.note{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.btn{display:inline-block;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:10px 18px;border-radius:999px;text-decoration:none;cursor:pointer;font-size:15px}
+.btn.primary{background:var(--green);color:#052e22;border-color:var(--green);font-weight:700}
+.btn:hover{filter:brightness(1.12)}
+.toc{position:sticky;top:0;z-index:5;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);border-block:1px solid var(--border);display:flex;gap:4px;overflow-x:auto;padding:10px 16px}
+.toc a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:999px}
+.toc a:hover{color:var(--text);background:var(--card2)}
+main{max-width:1152px;margin:0 auto;padding:8px 24px 64px}
+section{padding:36px 0 8px}
+h2{font-size:28px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;border-top:3px solid var(--green)}
+.card.blue{border-top-color:var(--blue)}.card.pink{border-top-color:var(--pink)}
+.card.orange{border-top-color:var(--orange)}.card.purple{border-top-color:var(--purple)}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.steps li,.rules li{margin:8px 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px}
+table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:14px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green)}
+pre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6}
+pre.prompt{max-height:560px}
+.alert{background:#38290d;border:1px solid var(--yellow);border-radius:16px;padding:6px 18px}
+.copy-status{color:var(--green);min-height:1.5em}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--green)}
+.check.done span{color:var(--muted);text-decoration:line-through}
+footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:28px 16px}
+@media(max-width:640px){.hero,main{padding-inline:16px}}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 團隊建立公版</title>
+<meta name="description" content="免費優先、雲端優先的 AI 團隊建立方法：結構、十腦、中介、派工、失敗煞車、儀表板、RSI，附可複製提示詞範本。">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">免費優先 · 雲端優先 · 個人用</p>
+  <h1>AI 團隊建立公版</h1>
+  <p class="lead">一位隊長負責規劃、派工、驗證、合併與回報；雲端手負責執行，顧問負責第二意見，本地手只在電腦開機時用。照這頁建，你會得到同款團隊、額度儀表板與規則。</p>
+  <div class="actions">
+    <a class="btn primary" href="#prompt">複製提示詞範本</a>
+    <a class="btn" href="#checklist">建立清單</a>
+    <button class="btn" id="installBtn" hidden>安裝 App</button>
+  </div>
+  <p class="note">本頁不含任何個人姓名、repo、key 或使用記錄。額度數字是範例，建好後換成你自己的實查值。</p>
+</header>
+
+<nav class="toc" aria-label="目錄">
+  <a href="#structure">團隊結構</a><a href="#brains">十腦順序</a><a href="#relay">中介</a>
+  <a href="#dispatch">派工規則</a><a href="#brake">失敗煞車</a><a href="#dashboard">儀表板</a>
+  <a href="#rsi">RSI</a><a href="#prompt">提示詞範本</a><a href="#checklist">清單</a>
+</nav>
+
+<main>
+<section id="structure">
+  <h2>1. 團隊結構</h2>
+  <div class="grid">
+    <article class="card purple"><h3>隊長（頭腦）</h3><p>規劃、拆任務、派工、驗證 diff、合併、回報。盡量不自己燒執行額度；小事、即時問題、隊友做不了的才自己做。</p></article>
+    <article class="card green"><h3>雲端手</h3><p>電腦不用開就能派工：OpenCode 十腦主力，Groq CLI 備援（Gemini CLI 免費個人版已結束，不要建立在它上面）。主力試完才用備援。</p></article>
+    <article class="card blue"><h3>顧問</h3><p>只出意見：ChatGPT 第一線，Gemini、Grok、Claude、Microsoft Copilot 交叉確認。需要瀏覽器或電腦開機；電腦關時用不同雲端腦代替。</p></article>
+    <article class="card orange"><h3>本地手</h3><p>Codex、Antigravity+Cua、Claude Code 等本機工具。需要電腦開機，派工前先告知使用者；只開放白名單資料夾。</p></article>
+  </div>
+  <ol class="steps">
+    <li><strong>拆任務：</strong>目標、限制、完成標準、風險點先講清楚。</li>
+    <li><strong>查儀表板：</strong>依剩餘次數與冷卻選人，並說明選誰、為什麼。</li>
+    <li><strong>派工：</strong>長任務自動拆短任務；進度留在 Issue / PR，換腦接續不重來。</li>
+    <li><strong>驗收：</strong>看實際 diff、檔案、測試輸出，不看「已完成」宣稱；未驗證就標未驗證。</li>
+    <li><strong>記錄：</strong>更新儀表板；出錯才寫 RSI 錯誤輪，並同步進長期記憶。</li>
+  </ol>
+</section>
+
+<section id="brains">
+  <h2>2. 十腦順序（OpenCode 免費腦）</h2>
+  <p>每顆腦額度各自獨立、不共用。觸發詞只比對留言開頭；派工留言不可含其他腦的觸發名。每兩週依成功率、速度、額度重排一次。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>順序</th><th>觸發詞</th><th>定位</th><th>注意</th></tr></thead>
+    <tbody id="brainRows"></tbody>
+  </table></div>
+  <p class="note">備援：Groq CLI（只派短任務）。Gemini CLI 免費個人版已結束，不要建立在它上面。敏感內容走 /oc，不用 /nv；/or 只走零保留端點。</p>
+</section>
+
+<section id="relay">
+  <h2>3. 中介順序</h2>
+  <div class="grid">
+    <article class="card pink"><h3>1. Cloudflare Workers</h3><p>純中介 / relay：轉發 webhook、觸發下游。不能跑 OpenCode、不能開 PR。requests/day 不可與 CI 分鐘混算。</p></article>
+    <article class="card pink"><h3>2. CircleCI</h3><p>主要雲端執行：branch 觸發派工，任務檔第一行寫腦名、其餘寫任務；完成自動開 PR，失敗要紅燈。</p></article>
+    <article class="card pink"><h3>3. GitHub Actions</h3><p>備援執行。免費分鐘有限，派工前查剩餘與重置；用滿就冷卻，不要硬跑。</p></article>
+  </div>
+  <ul>
+    <li>Token 用最小權限：只限單一 repo、只給 contents / pull requests / issues 寫入，設到期日。</li>
+    <li>Key 不進聊天、不進記憶、不進 repo；存安全儲存，環境變數由使用者本人貼上。</li>
+    <li>連接新服務前先查 OAuth 權限；移除 AI 時一起清帳號、App/OAuth、第三方關聯。</li>
+    <li>絕不用第二帳號繞免費額度。</li>
+  </ul>
+</section>
+
+<section id="dispatch">
+  <h2>4. 派工規則</h2>
+  <ul class="rules">
+    <li><strong>大小分工：</strong>小改隊長直接寫；中型派 OpenCode 主力；大型／敏感派 /oc 或本地手（先告知）；架構不確定先問顧問。</li>
+    <li><strong>自動調配：</strong>隊長自動選隊友與中介，不要讓使用者逐步決定；說協作就真的派／問，並回報誰、為什麼。</li>
+    <li><strong>自動合 PR：</strong>任務完成且 diff 乾淨（只有預期檔案）就自動合；有意外檔案或變更，停下問使用者。</li>
+    <li><strong>跟進：</strong>派工後查進度，逾時就切換，不要發呆等。</li>
+    <li><strong>外部動作需許可：</strong>發文、寄信、購物、下單、操作社群，先給確切內容／收件人／品項，經當次允許才執行。</li>
+    <li><strong>問一下不要擅自做：</strong>只是詢問就先回答，要做等使用者明確說做。</li>
+    <li><strong>免費硬門檻：</strong>只用免費、免綁卡；免費工具須可重複或每日重置，一次性額度不要。</li>
+    <li><strong>交付前審核：</strong>查證來源原文；日期、數字、名稱對照原文；分清公告日／期間／轉貼日；查不到就說查不到；成品實際檢查再送。</li>
+  </ul>
+  <h3>任務單模板</h3>
+  <pre id="taskTemplate">目標：
+背景/現況：
+限制（不能動的檔案、不能用的方法）：
+完成標準（怎麼算做完）：
+驗收方式（要貼回什麼證據：截圖/測試輸出/檔案路徑）：</pre>
+  <button class="btn copy" data-copy="taskTemplate">複製任務單模板</button>
+</section>
+
+<section id="brake">
+  <h2>5. 失敗煞車（全部隊友一體適用）</h2>
+  <div class="alert">
+    <p><strong>有失敗或錯誤兩次就停下來。</strong>先看什麼問題、修正好，再換別的腦測試。測試比照正式派工。</p>
+  </div>
+  <ul>
+    <li>429／限流兩次就停該腦、換下一顆，不連打重試燒額度；上游 429 通常不是 key 壞，key 無效多半是 401。</li>
+    <li>雙重觸發要守衛：branch 建立當下沒有任務檔就直接結束、不呼叫任何腦；只有加任務檔的 commit 才跑。</li>
+    <li>工具內部自動重試若無開關，用監控 wrapper：輸出出現兩行 429／rate-limit 就停止該腦。</li>
+    <li>派工失敗要印出錯誤摘要與煞車標記，讓隊長能診斷，而不是靜默重試。</li>
+  </ul>
+</section>
+
+<section id="dashboard">
+  <h2>6. 額度儀表板</h2>
+  <p>派工前先看儀表板，依剩餘次數／冷卻路由；每次派工後自動更新。官方用量不明就標 unknown，不編造；不明上限先記用量，撞限流後推估再更新。</p>
+  <div class="grid">
+    <article class="card green"><h3>成員卡</h3><p>名稱、角色、狀態（可用／冷卻中／額度用完）、觸發詞、已用／上限計量條、重置倒數、備註。</p></article>
+    <article class="card blue"><h3>派工紀錄</h3><p>派給誰、任務、時間、結果（成功／失敗／撞上限）。撞上限自動標冷卻並填倒數。</p></article>
+    <article class="card pink"><h3>自動校正</h3><p>官方額度變更就更新；用量超過記錄上限沒撞牆，自動調高估計；限流填冷卻／重置倒數。</p></article>
+  </div>
+  <p class="note">範例額度（換成你的）：Groq 額度以帳號頁為準（範例：llama-3.3-70b 約 1,000 次/天）、OpenRouter 免費約 50 次/天、NVIDIA NIM 約 40 次/分鐘、Claude 顧問約 30 則/5 小時（估計）、Grok Fast 約 30 次/24 小時。實際以各平台當下公告與你的帳號提示為準。</p>
+</section>
+
+<section id="rsi">
+  <h2>7. RSI 錯誤輪</h2>
+  <p>只記錯誤輪，順利的不記。使用者一糾正就主動開輪，回報附輪號；每次更新同回合同步進長期記憶，頁面本身無效。</p>
+  <pre id="rsiTemplate">輪號：
+類別：
+失敗碼（F1–F8）：
+錯誤：
+檢討：
+寫回規則：
+下輪驗證：</pre>
+  <button class="btn copy" data-copy="rsiTemplate">複製 RSI 模板</button>
+</section>
+
+<section id="prompt">
+  <h2>8. 完整提示詞範本（一鍵複製）</h2>
+  <p>把下面整段貼給你的 Muse，它就能照樣建立同款團隊、儀表板與規則。成員與數值換成你自己的。</p>
+  <button class="btn primary copy" data-copy="fullPrompt">一鍵複製完整提示詞</button>
+  <p class="copy-status" role="status" aria-live="polite"></p>
+  <pre id="fullPrompt" class="prompt"></pre>
+</section>
+
+<section id="checklist">
+  <h2>9. 建立清單</h2>
+  <p>勾選進度存在這台裝置的瀏覽器裡。</p>
+  <div id="checkItems"></div>
+  <button class="btn" id="resetCheck">清除勾選</button>
+</section>
+</main>
+
+<footer>
+  <p>AI 團隊建立公版 · 免費優先、雲端優先 · 額度與平台規則以各服務當下公告為準</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
